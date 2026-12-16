@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>MATH QUEST</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="ui">
+<!-- ==================================================
+     LAYAR AWAL
+     ================================================== -->
+  <section id="title" class="screen"><h1>MATH QUEST</h1><p class="hint">Ketuk layar untuk mulai</p></section>
+
+<!-- ==================================================
+     LAYAR MENU
+     ================================================== -->
+  <section id="menu" class="screen"><div class="stack">
+    <button data-go="start">Start</button>
+    <button data-go="ships">Pilih Pesawat</button>
+    <button data-go="levels">Level</button>
+    <button data-go="howto">Cara Bermain</button>
+    <button data-go="settings">Settings</button>
+    <button class="alt" data-go="title">Kembali</button>
+  </div></section>
+
+<!-- ==================================================
+     LAYAR PILIH PESAWAT
+     ================================================== -->
+  <section id="ships" class="screen bottom"><h2>Pilih Pesawat</h2><div id="shipList"></div><button class="alt" data-go="menu">Kembali</button></section>
+
+<!-- ==================================================
+     LAYAR LEVEL
+     ================================================== -->
+  <section id="levels" class="screen"><h2>Pilih Level</h2><div id="lvGrid"></div><button class="alt" data-go="menu">Kembali</button></section>
+
+<!-- ==================================================
+     LAYAR CARA BERMAIN
+     ================================================== -->
+  <section id="howto" class="screen"><h2>Cara Bermain</h2>
+    <div class="howgrid">
+      <div class="how"><h3>Langkah bermain</h3>
+        <ol>
+          <li>Lihat soal di bagian atas layar, contohnya <b>3 + 4 = ?</b></li>
+          <li>Tiga batu bernomor jatuh dari atas. Hanya <b>satu</b> batu yang berisi jawaban benar (contohnya 7).</li>
+          <li>Gerakkan pesawat ke bawah batu yang benar, lalu <b>tabrak batu itu</b>.</li>
+          <li>Ulangi sampai 10 soal selesai.</li>
+        </ol>
+      </div>
+      <div class="how"><h3>Kontrol</h3>
+        <ul>
+          <li><b>Keyboard:</b> tombol panah kiri/kanan atau A/D untuk bergerak, Spasi untuk menembak.</li>
+          <li><b>Mouse:</b> gerakkan mouse untuk menggeser pesawat, klik dan tahan untuk menembak.</li>
+          <li><b>HP:</b> geser jari untuk bergerak, tahan layar untuk menembak.</li>
+          <li><b>Jeda:</b> klik tombol Jeda, atau tekan P / Esc. Game berhenti dan bisa dilanjutkan tanpa mengulang dari awal.</li>
+        </ul>
+      </div>
+      <div class="how"><h3>Aturan</h3>
+        <ul>
+          <li><b>Alien 👾</b> mengganggu dan mengejar pesawatmu. Tembak sebelum menabrak!</li>
+          <li><b>Nyawa ♥ ada 3.</b> Berkurang 1 kalau menabrak batu yang salah, membiarkan batu lewat, atau ditabrak alien. Nyawa habis berarti game selesai. Tembak 5 alien untuk mendapat 1 nyawa tambahan (maksimal 5 ♥).</li>
+          <li><b>Lolos level:</b> minimal 7 dari 10 soal benar. Level berikutnya dan pesawat baru akan terbuka.</li>
+          <li><b>Bintang:</b> 7 benar = ★, 8–9 benar = ★★, 10 benar = ★★★. Bintang terbaikmu tampil di halaman Level.</li>
+          <li><b>Kecepatan:</b> mulai soal ke-5, batu, alien, dan gerak pesawat makin cepat di tiap soal.</li>
+          <li><b>Materi:</b> setiap level berisi soal tambah, kurang, dan bagi. Makin tinggi levelnya, angkanya makin besar dan soalnya makin sulit.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="alt" data-go="menu">Kembali</button>
+  </section>
+
+<!-- ==================================================
+     LAYAR SETTINGS
+     ================================================== -->
+  <section id="settings" class="screen"><h2>Settings</h2>
+    <button id="tMusic"></button><button id="tSfx"></button>
+    <button class="alt" data-go="menu">Kembali</button>
+  </section>
+
+<!-- ==================================================
+     LAYAR SAAT MAIN (HUD)
+     ================================================== -->
+  <section id="hud" class="screen">
+    <div id="bar"><span id="lv"></span><span id="lives"></span><span id="prog"></span><span class="row"><button id="pause" class="alt">Jeda</button><button id="exit" class="alt" data-go="menu">Keluar</button></span></div>
+    <div id="q"></div><div id="fb"></div>
+  </section>
+
+  <div id="pauseBox"><h2>Game dijeda</h2>
+    <button id="resume">Lanjutkan</button>
+    <button class="alt" data-go="menu">Keluar ke menu</button>
+  </div>
+
+<!-- ==================================================
+     LAYAR HASIL
+     ================================================== -->
+  <section id="result" class="screen"><div class="panel">
+    <h2 id="rTitle"></h2><div id="rStars"></div><p id="rText"></p>
+    <div class="row" style="justify-content:center;flex-wrap:wrap">
+      <button id="rNext">Level berikutnya</button><button id="rRetry" class="alt">Ulangi</button><button class="alt" data-go="menu">Menu</button>
+    </div>
+  </div></section>
+</div>
+
+<!-- ==================================================
+     MUAT THREE.JS
+     ================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!window.THREE)document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<!-- penampil error di layar (kotak merah) + pengecekan three.js -->
+<script src="js/error.js"></script>
+<!-- data pesawat, progres level, penyimpanan (localStorage) -->
+<script src="js/data.js"></script>
+<!-- efek suara, musik, bunyi klik -->
+<script src="js/audio.js"></script>
+<!-- dunia 3D: renderer, kamera, lampu, bintang, planet -->
+<script src="js/scene.js"></script>
+<!-- model 3D 4 pesawat -->
+<script src="js/ship.js"></script>
+<!-- perpindahan layar, menu, daftar level/pesawat/settings, jeda -->
+<script src="js/ui.js"></script>
+<!-- logika game: soal, batu jawaban, nyawa, bintang, hasil level -->
+<script src="js/game.js"></script>
+<!-- kontrol keyboard, mouse, dan sentuhan -->
+<script src="js/controls.js"></script>
+<!-- alien, peluru, ledakan, tabrakan -->
+<script src="js/combat.js"></script>
+<!-- loop animasi utama + memulai game -->
+<script src="js/main.js"></script>
+</body>
+</html>
